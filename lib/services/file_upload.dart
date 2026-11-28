@@ -149,7 +149,7 @@ class FileService {
         final remoteFilename = networkUploader.pgpPublicKey != null
             ? "${file.path.split("/").last}.pgp"
             : file.path.split("/").last;
-        final ftpFile = FtpFile(path: remotePath.endsWith("/") ? remotePath + remoteFilename : "$remotePath/$remoteFilename}", client: client);
+        final ftpFile = FtpFile(path: remotePath.endsWith("/") ? remotePath + remoteFilename : "$remotePath/$remoteFilename", client: client);
 
         final encryptedStream = encryptPgpStream(
           file.openRead(),
